@@ -89,3 +89,25 @@ footer p{color:var(--texto);margin:7px}
 .redes .instagram{background:linear-gradient(115deg,#833ab4,#e1306c,#f77737);border-color:#d94a83}
 .red-icon{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border:2px solid currentColor;border-radius:7px;font-size:19px;line-height:1;font-weight:bold}
 .facebook .red-icon{border-radius:50%;font-family:Arial,sans-serif}
+/* CAMBIO DE MONEDA */
+.moneda-control {
+    text-align: center;
+    margin: 20px auto 30px;
+}
+
+.btn-moneda {
+    padding: 12px 22px;
+    background: #087cff;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#aviso-moneda {
+    color: #b8c2d1;
+    font-size: 13px;
+    margin-top: 10px;
+}
