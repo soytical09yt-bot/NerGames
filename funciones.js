@@ -47,3 +47,41 @@ document.querySelectorAll(".comprar").forEach((boton) => {
     window.open(enlace, "_blank", "noopener,noreferrer");
   });
 });
+// CAMBIO DE MONEDA USD / CUP
+const tasaCambio = 980;
+const botonMoneda = document.getElementById("cambiar-moneda");
+const avisoMoneda = document.getElementById("aviso-moneda");
+const precios = document.querySelectorAll(".producto .precio");
+
+let monedaActual = "USD";
+
+// Guardar los precios originales en USD
+precios.forEach((precio) => {
+    const valor = Number(precio.textContent.replace(/[^\d.,]/g, "").replace(",", "."));
+    precio.dataset.usd = valor;
+});
+
+function actualizarMoneda() {
+    precios.forEach((precio) => {
+        const usd = Number(precio.dataset.usd);
+
+        if (monedaActual === "CUP") {
+            precio.textContent = Math.round(usd * tasaCambio).toLocaleString("es-ES") + " CUP";
+        } else {
+            precio.textContent = usd.toLocaleString("es-ES") + " USD";
+        }
+    });
+
+    botonMoneda.textContent = monedaActual === "USD"
+        ? "Mostrar precios en CUP"
+        : "Mostrar precios en USD";
+
+    avisoMoneda.textContent = "Tasa: 1 USD = " + tasaCambio + " CUP";
+}
+
+if (botonMoneda) {
+    botonMoneda.addEventListener("click", () => {
+        monedaActual = monedaActual === "USD" ? "CUP" : "USD";
+        actualizarMoneda();
+    });
+}
